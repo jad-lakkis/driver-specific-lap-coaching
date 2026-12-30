@@ -13,6 +13,7 @@ inside human control limits. The agent's lap is the reference for coaching advic
 | `scripts/drive_train.py` | IV-B | training script; every option of the method is a flag |
 | `configs/` | V, VI | the flags of the selected drivers A, D and E |
 | `scripts/pure_pursuit_baseline.py` | VI-C | the pure-pursuit baseline of Table I |
+| `ac/` | IV-D | the test in Assetto Corsa: frozen driver in the game, frame alignment, bundle export, teleport app (see `ac/README.md`) |
 | `tools/` | IV-C | coaching: time lost per section, fixed rules, language-model advice with number check, replay page |
 | `targets/` | III | style targets and spreads of the six reference drivers A-F, their racing lines |
 | `tests/` | | unit tests (they run on a kinematic stand-in car, without OCD) |
@@ -34,7 +35,7 @@ repository. A car of that package is used through `OcdLapBackend` (`style_rl/dri
 The flags in `configs/` name that car (`--car`), so the selected drivers are reproduced with the companion package. Without it, `--car f317 --backend ocd` trains on the Dallara F317 of OCD,
 and `--backend mock` runs the whole code path on a stand-in car.
 
-Not included: the frozen actors and the AC runner of the tests in Assetto Corsa (the actor export is `style_rl/drive/portable.py`), the parametric driver model of the artificial drivers A-D,
+Not included: the frozen actors, the `rlsetup` package that the AC runner needs (`ac/README.md`), the parametric driver model of the artificial drivers A-D,
 and the scripts of the separation analysis, the figures and the tables.
 
 ## Train a driver
