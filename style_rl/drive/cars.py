@@ -1,0 +1,41 @@
+"""Car presets of the driving environment: the simulator behind it, the file with the car's measured limits, and the numbers that belong to the car (the scripted driver's wheelbase and
+traction control, the wheel positions of the off-track test, how fast the demonstrations drive).
+
+    f317        Dallara F317 in OCD through the wrapper style_rl.ocd_env.
+    sf70h_f1    an SF70H-like F1 car of the replica package of the companion work (OcdLapBackend, read from OCD_REPLICA_DIR; not part of this repository). Its limits file
+                (data/f1/ocd_envelope_sf70h_f1.json) is measured with  scripts/measure_ocd_envelope.py --backend ocdlap:sf70h_f1 --vmax 95  and is not included.
+A car of that package is added here as one more CarPreset (backend "ocdlap:<car>", its limits file, the EnvConfig numbers of the car).
+"""
+import math
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@dataclass(frozen=True)
+class CarPreset:
+    name: str
+    backend: str
+    envelope: str                  # relative to the repository root
+    env: dict                      # EnvConfig fields that belong to the car
+    demo_fraction: tuple           # (low, high) fraction of the QSS speed the demonstrations aim at
+    note: str = ""
+    train: dict = field(default_factory=dict)      # TrainConfig fields that belong to the car
+
+
+PRESETS = {
+    "f317": CarPreset("f317", "ocd", "data/ocd_envelope.json", {}, (0.35, 0.65), "Dallara F317 in OCD, wheelbase 2.8 m"),
+    # brake cap 0.3: the scripted driver caps the brake pedal at 0.3 (15 kN m of brakes lock the wheels above that); the behaviour-cloned copy need not finish a lap either
+    # (gate_required False); setup p1_TUM_f1 = heave damping 0.3 (without it the car porpoises) and the p1_TUM knobs, see OcdLapBackend
+    "sf70h_f1": CarPreset("sf70h_f1", "ocdlap:sf70h_f1:p1_TUM_f1", "data/f1/ocd_envelope_sf70h_f1.json",
+                          dict(wheel_half_base_m=1.8, wheel_half_track_m=0.8, wheelbase_m=3.6, tc_start=0.06, tc_span=0.03, demo_brake_cap=0.3), (0.5, 0.8),
+                          "SF70H-like F1 car, wheelbase 3.6 m, ERS off", dict(gate_required=False)),
+}
+
+
+def apply_preset(name, env_cfg):
+    """`env_cfg` with the preset car's numbers."""
+    if name not in PRESETS:
+        raise ValueError(f"unknown car {name!r}; choose from {sorted(PRESETS)}")
+    return replace(env_cfg, **PRESETS[name].env)

@@ -1,0 +1,8 @@
+numpy<2
+pandas
+scipy
+matplotlib
+gymnasium
+stable-baselines3
+tensorboard
+pytest
