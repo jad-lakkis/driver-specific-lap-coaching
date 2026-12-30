@@ -5,8 +5,8 @@ FROM ros:humble
 ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
 RUN apt-get update -qq && apt-get install -y -qq git build-essential cmake libboost-dev libeigen3-dev python3-pip python3-colcon-common-extensions \
         ros-humble-can-msgs ros-humble-ros2-socketcan ros-humble-geographic-msgs && rm -rf /var/lib/apt/lists/*
-# Open-Car-Dynamics (TUM), built once into /opt/Open-Car-Dynamics/install. OCD_REF pins a commit or tag (empty = the default branch).
-ARG OCD_REF=
+# Open-Car-Dynamics (TUM), built once into /opt/Open-Car-Dynamics/install. OCD_REF pins a commit or tag (empty = the default branch). The pin is the commit the replica package of the companion work patches.
+ARG OCD_REF=94f8fb187fb0ed22bba1d809bd74f66d1ff75af4
 RUN git clone --recursive https://github.com/TUMFTM/Open-Car-Dynamics.git /opt/Open-Car-Dynamics \
  && cd /opt/Open-Car-Dynamics && if [ -n "$OCD_REF" ]; then git checkout "$OCD_REF" && git submodule update --init --recursive; fi \
  && git rev-parse HEAD > /opt/ocd_commit.txt

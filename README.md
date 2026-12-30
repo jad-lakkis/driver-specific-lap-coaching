@@ -19,17 +19,23 @@ inside human control limits. The agent's lap is the reference for coaching advic
 
 The code calls the style distance `D`; the paper calls it `S`.
 
-## Setup
+## Environment
 
-```
-pip install -r requirements.txt
-pytest tests                       # about 6 minutes, no simulator needed
-```
+- Python 3.10 or 3.11, `pip install -r requirements.txt` (NumPy below 2, pandas, SciPy, Gymnasium, Stable-Baselines3 with PyTorch, TensorBoard, Matplotlib, pytest).
+- Training needs Open Car Dynamics (OCD, TUM; Linux, ROS 2 Humble). `docker/Dockerfile` builds it at commit `94f8fb187fb0ed22bba1d809bd74f66d1ff75af4` together with the Python stack.
+  `docker build -t ocd-drive -f docker/Dockerfile docker/`, then run the container with this repository mounted.
+- Training runs on CPU: `--n-envs 8 --torch-threads 1`, no GPU.
+- `pytest tests` takes about 10 minutes and needs no simulator (a kinematic stand-in car, not OCD physics).
 
-OCD is needed for training (Linux, ROS 2 Humble): `docker/Dockerfile` builds it together with the Python stack.
-The car of the paper, the replica of the Assetto Corsa Ferrari SF70H, belongs to the companion work (Khaled et al., submitted for publication) and is not part of this repository. A car of that package
-is used through `OcdLapBackend` (`style_rl/drive/backend.py`): set `OCD_REPLICA_DIR` to a build copy of the package and register the car as a preset in `style_rl/drive/cars.py`.
-Without it, `--car f317 --backend ocd` trains on the Dallara F317 of OCD, and `--backend mock` runs the whole code path on a stand-in car (not OCD physics).
+## Scope
+
+The paper's car, the replica of the Assetto Corsa Ferrari SF70H, belongs to the companion work (Khaled et al., submitted for publication). Its package (`ocd_lap`, a patched build of the OCD commit above) is not part of this
+repository. A car of that package is used through `OcdLapBackend` (`style_rl/drive/backend.py`): set `OCD_REPLICA_DIR` to a build copy and add the car as a preset in `style_rl/drive/cars.py`.
+The flags in `configs/` name that car (`--car`), so the selected drivers are reproduced with the companion package. Without it, `--car f317 --backend ocd` trains on the Dallara F317 of OCD,
+and `--backend mock` runs the whole code path on a stand-in car.
+
+Not included: the frozen actors and the AC runner of the tests in Assetto Corsa (the actor export is `style_rl/drive/portable.py`), the parametric driver model of the artificial drivers A-D,
+and the scripts of the separation analysis, the figures and the tables.
 
 ## Train a driver
 
