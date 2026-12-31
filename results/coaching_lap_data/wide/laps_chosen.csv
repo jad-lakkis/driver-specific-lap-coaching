@@ -1,0 +1,4 @@
+lap,lap_time,D,source
+driver's lap,94.6000000000036,,"artificial Wide on the v3 car (dataset seeds), median of 10 laps = 94.62 s"
+RL lap in the driver's style,90.99968096056806,,wide_v3_pb05t095r09_s0k
+RL lap in the driver's style,90.99968096056806,,wide_v3_pb05t095r09_s0k

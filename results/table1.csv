@@ -1,0 +1,4 @@
+driver,policy,baseline,PP,ocd_lap,ocd_sd,ocd_gain,ocd_vs_PP,ocd_S,ac_lap,ac_sd,ac_gain,ac_S,ac_clean_starts,ac_starts
+A,attacker_v3,93.92,93.54,89.001,0.042,4.919,4.539,0.673,89.497,0.118,4.423,0.641,9,9
+D,wide_v3_pb05t095r09_s0k,94.52,93.45,91.014,0.049,3.506,2.436,0.351,91.186,0.127,3.334,0.492,9,9
+E,real_a_v3_probe075_s0k,94.2,92.46,87.402,0.17,6.798,5.058,0.531,88.432,0.095,5.768,0.589,9,9

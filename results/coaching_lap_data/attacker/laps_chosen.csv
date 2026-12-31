@@ -1,0 +1,4 @@
+lap,lap_time,D,source
+driver's lap,93.96000000000348,,"artificial Attacker on the v3 car (dataset seeds), median of 10 laps = 93.94 s"
+RL lap in the driver's style,88.94557766171091,,attacker_v3
+RL lap in the driver's style,88.94557766171091,,attacker_v3
